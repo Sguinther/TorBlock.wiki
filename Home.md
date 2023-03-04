@@ -49,5 +49,6 @@ Our template is a basic html page that uses jinja2 syntax to map variables passe
 
 Here is the template file:
 
+- [Home.html](https://github.com/Sguinther/TorBlock/blob/main/templates/home.html)
 
 
