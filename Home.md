@@ -3,25 +3,27 @@ prompt:
 
 The exercise: Docker, IP's, and API's; Oh my!
 
-Due to the wide variety of technologies that we use at SpaceX we believe that every member of the InfoSec Team should have basic knowledge of programming, networking, infrastructure development and databases.
-
-Challenge Objective: SpaceX’s security team needs to have a system to obtain malicious IPs in order to block them. You need to develop an application that allows us to obtain a list of Tor network IPs (https://www.torproject.org/) from different external sources and present them in a way that allows us to programmatically parse/ingest them. Additionally, this application must have the functionality of EXCLUDING certain IPs from the list that gets returned.
-
-Specifically, you should develop an API (preferably REST but we leave that up to you) that implements the following endpoints:
-
-Endpoint 1: A GET endpoint that returns IPs obtained from the external sources EXCLUDING those found in the database added via Endpoint 2
-https://udger.com/resources/ip-list/tor_exit_node
-https://www.dan.me.uk/tornodes
-Endpoint 2: A POST endpoint that receives an IP and adds it to a database which contains all the IPs that we DO NOT want to appear in the output Endpoint 1
-The database to be used is left as a choice to the developer (you). The developed application must run in a Docker container.
-
-Deliverables:
-
-Zip file containing all of the code and Dockerfile/docker-compose.yml file
-API Documentation and instructions on how to run the full application in production and in development.
-
 DOCUMENTATION:
 
+The goal of this project is to provide a single dockerized Flask app that allows for easy viewing of TOR Node data grabbed from the web as well as providing a way to exclude certain IPs from that list. This provides elevated security for a company by providing a dataset of potentially malicious threat actors that could be used with a firewall to block connections to said addresses. 
+
+I chose to do this project on a Ubuntu 22.04 vm, so the documentation will be for this OS.
+
 To start, we need a structure for creating this application. I used Flask to start development:
+
+- sudo apt-get install python3-pip
+- sudo pip3 install flask
+
+From here we have our framework and language downloaded on our machine. Now we need to create the flask app file:
+
+Here is my final app - [torblock.py](https://github.com/Sguinther/TorBlock/blob/main/torblock.py)
+
+In this file, I created a single page with a corresponding template that would host the data display and manipulation all in one place. 
+
+To do this, I chose to create the first endpoint first, which grabs the TOR node data from the web and parses it for use with the Flask app (running this data against our database of excluded ips to produce a list of ips to be handled by security teams).  
+
+This endpoint is 
+
+
 
 
