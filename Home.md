@@ -51,4 +51,29 @@ Here is the template file:
 
 - [Home.html](https://github.com/Sguinther/TorBlock/blob/main/templates/home.html)
 
+From here we can run our app using `python3 torblock.py`. this hosts our local development app online for testing and viewing purposes. 
+
+DOCKER:
+
+To dynamically deploy this Flask app, we can use docker!
+
+To do so, we must:
+1. create a requirements.txt file with our dependencies in the directory of our project
+2. create a dockerfile in order to build our container in the same directory
+3. run the commands `sudo docker build -t torblock.py` and `sudo docker run -p 5000:5000 torblock` in order to create our container and start it.
+
+This part takes some trial and error with making sure your requirements are satisfied correctly in the config files, once that is all sorted, your app will run!
+
+PRODUCTION ENVIRONMENT:
+
+In order to take this project over into a production environment, I would start by changing our database to a more robust and secure one such as postgresql. sqlite3 struggles to handle heavy loads, fails to scale at rates of other engines such as postgresql, and has low reliability due to lacking support of redundancy functionality, which makes it less than ideal for large operations.
+
+I would also say that a production environment must also need a more secure hosting option, such as AWS hosting. 
+
+Conclusion:
+
+This project would provide a great proof of concept security tool for a company that could then get some extra love, care, and funding for further secure development and hosting. Thank you for reading!
+
+
+
 
